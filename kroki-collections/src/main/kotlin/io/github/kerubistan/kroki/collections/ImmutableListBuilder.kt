@@ -1,6 +1,7 @@
 package io.github.kerubistan.kroki.collections
 
-class ImmutableListBuilder<T : Any>(private val increment: Int = 16) {
+class ImmutableListBuilder<T : Any>() {
+	private val increment: Int = 16
 	private var size: Int = 0
 	private var items: Array<Any?> = arrayOfNulls(increment)
 
