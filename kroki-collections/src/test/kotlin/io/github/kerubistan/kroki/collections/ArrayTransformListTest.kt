@@ -1,5 +1,6 @@
 package io.github.kerubistan.kroki.collections
 
+import io.github.kerubistan.kroki.collections.list.ArrayTransformList
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldContainAll
 import io.kotest.matchers.collections.shouldNotContain

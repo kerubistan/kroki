@@ -1,4 +1,4 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.list
 
 import io.github.kerubistan.kroki.delegates.weak
 
@@ -11,7 +11,7 @@ internal class ImmutableSubArrayList<T : Any>(
 	private val offset: Int,
 	private val limit: Int,
 	private val items: Array<T>
-) : List<T> {
+) : AbstractImmutableList<T>() {
 
 	init {
 		require(offset >= 0) { "offset ($offset) must be greater than 0" }
@@ -106,9 +106,5 @@ internal class ImmutableSubArrayList<T : Any>(
 			&& other.size == size
 			&& (0 until this.lastIndex).all { index -> this[index] == other[index] }
 	}
-
-	private val hashCode by lazy { listHashCode(this) }
-
-	override fun hashCode() = hashCode
 
 }

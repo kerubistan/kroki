@@ -1,4 +1,4 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.map
 
 internal class ImmutableMapEntrySet<K, V>(private val hashTable: Array<ImmutableMapEntry<K, V>>) :
 	Set<Map.Entry<K, V>> {

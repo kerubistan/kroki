@@ -1,14 +1,29 @@
 package io.github.kerubistan.kroki.collections
 
+import io.github.kerubistan.kroki.collections.list.ImmutableArrayList
+import io.github.kerubistan.kroki.collections.list.ImmutableListBuilder
+import io.github.kerubistan.kroki.collections.list.ImmutableTinyList
+import io.github.kerubistan.kroki.collections.map.ImmutableHashMapBuilder
+import io.github.kerubistan.kroki.collections.set.ImmutableEnumSet
+import io.github.kerubistan.kroki.collections.set.ImmutableOrderedSet
+import io.github.kerubistan.kroki.collections.set.ImmutableSetBuilder
+import io.github.kerubistan.kroki.reflection.isComparable
+import io.github.kerubistan.kroki.reflection.isEnum
+
+const val EMPTY = 0
+const val SINGLE = 1
+const val TINY = 2
+
 fun <T : Any> immutableListOf(vararg items: T): List<T> =
 	when (items.size) {
-		0 -> emptyList()
-		1 -> listOf(items.single())
-		2 -> ImmutableList2(items[0], items[1])
+		EMPTY -> emptyList()
+		SINGLE -> listOf(items.single())
+		TINY -> ImmutableTinyList(items[0], items[1])
 		else -> ImmutableArrayList(items)
 	}
 
 inline fun <reified T : Any> List<T>.toImmutableList(): List<T> = when {
+	this is ImmutableArrayList<*> -> this
 	this.isEmpty() -> emptyList()
 	this.size == 1 -> listOf(first())
 	else -> immutableListOf(*(this.toTypedArray()))
@@ -39,3 +54,35 @@ fun <K, V : Any> immutableMapOf(vararg pairs: Pair<K, V>): Map<K, V> =
 inline fun <K, V : Any> buildImmutableMap(fn: ImmutableHashMapBuilder<K, V>.() -> Unit): Map<K, V> =
 	ImmutableHashMapBuilder<K, V>().apply(fn).build()
 
+fun <T> immutableSetOf(vararg items: T): Set<T> = when (items.size) {
+	EMPTY -> emptySet<T>()
+	SINGLE -> setOf(items.single())
+	else -> {
+		val types = items.mapNotNull { it?.javaClass?.kotlin }.distinct() // this is likely too slow
+		when (types.size) {
+			1 -> when {
+				(types.single().isEnum) -> {
+					ImmutableEnumSet(*(items as Array<Enum<*>>)) as Set<T>
+				}
+				(types.single().isComparable) -> {
+					ImmutableOrderedSet(*(items as Array<Comparable<Any>>)) as Set<T>
+				}
+				else ->  TODO()
+			}
+
+			else -> TODO()
+		}
+	}
+}
+
+fun <T> buildImmutableSet( builder : ImmutableSetBuilder<T>.() -> Unit ) : Set<T> =
+	ImmutableSetBuilder<T>().apply { builder() }.build()
+
+fun <T> Set<T>.toImmutableSet(): Set<T> = when(this) {
+	is ImmutableEnumSet -> this
+	else -> when(this.size) {
+		EMPTY -> emptySet()
+		SINGLE -> setOf(this.single())
+		else -> TODO()
+	}
+}

@@ -1,5 +1,6 @@
 package io.github.kerubistan.kroki.collections
 
+import io.github.kerubistan.kroki.collections.list.ImmutableArrayList
 import io.kotest.matchers.equals.shouldBeEqual
 import io.kotest.matchers.equals.shouldNotBeEqual
 import io.kotest.matchers.shouldBe

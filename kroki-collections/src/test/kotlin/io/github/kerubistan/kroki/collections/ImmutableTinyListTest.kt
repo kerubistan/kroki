@@ -7,7 +7,7 @@ import org.junit.jupiter.api.assertThrows
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
-class ImmutableList2Test {
+class ImmutableTinyListTest {
 	@Test
 	fun getSize() {
 		assertEquals(2, immutableListOf("A", "B").size)

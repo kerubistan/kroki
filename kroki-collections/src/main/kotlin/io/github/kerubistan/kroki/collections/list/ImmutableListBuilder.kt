@@ -1,4 +1,4 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.list
 
 class ImmutableListBuilder<T : Any>() {
 	private val increment: Int = 16

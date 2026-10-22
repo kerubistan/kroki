@@ -1,11 +1,13 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.map
+
+import io.github.kerubistan.kroki.collections.immutableListOf
 
 internal class ImmutableTinyMap<K, V : Any>(
 	private val key1: K,
 	private val value1: V,
 	private val key2: K,
 	private val value2: V
-) : Map<K, V> {
+) : AbstractImmutableMap<K, V>() {
 
 	override val entries: Set<Map.Entry<K, V>> by lazy {
 		setOf(

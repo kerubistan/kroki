@@ -1,12 +1,13 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.map
 
-import io.github.kerubistan.kroki.delegates.weak
+import io.github.kerubistan.kroki.collections.list.ArrayTransformList
+import kotlin.collections.get
 
 /**
  * An immutable hashmap implementation on a flat array of items sorted by their key hashCode.
  * It is expected that the array is already ordered. The implementation doesn't take a copy of the array.
  */
-internal class ImmutableHashMap<K, V>(private val hashTable: Array<ImmutableMapEntry<K, V>>) : Map<K, V> {
+internal class ImmutableHashMap<K, V>(private val hashTable: Array<ImmutableMapEntry<K, V>>) : AbstractImmutableMap<K, V>() {
 
 	init {
 		require(hashTable.isNotEmpty()) { "For empty maps, use simply emptyMap" }
@@ -89,32 +90,11 @@ internal class ImmutableHashMap<K, V>(private val hashTable: Array<ImmutableMapE
 		}
 	}
 
-
 	// this is slow and that's fine
 	override fun containsValue(value: V): Boolean = hashTable.any {
 		it.value == value
 	}
 
-	private val weakString by weak {
-		buildString {
-			append('{')
-			var first = true
-			forEach { key, value ->
-				if(!first) {
-					append(',')
-					append(' ')
-				} else {
-					first = false
-				}
-				append(key)
-				append('=')
-				append(value)
-			}
-			append('}')
-		}
-	}
-
-	override fun toString(): String = weakString
 
 	// this has to be quick
 	override fun containsKey(key: K): Boolean {

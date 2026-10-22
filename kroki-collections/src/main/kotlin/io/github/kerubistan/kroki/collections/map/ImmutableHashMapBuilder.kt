@@ -1,4 +1,7 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.map
+
+import io.github.kerubistan.kroki.collections.map.ImmutableSingletonMap
+import io.github.kerubistan.kroki.collections.map.ImmutableTinyMap
 
 class ImmutableHashMapBuilder<K, V : Any>(private var increment: Int = 128) {
 
@@ -50,14 +53,14 @@ class ImmutableHashMapBuilder<K, V : Any>(private var increment: Int = 128) {
 			else ->
 				if (items.size == size) {
 					@Suppress("UNCHECKED_CAST")
-					ImmutableHashMap(
+					(ImmutableHashMap(
 						items as Array<ImmutableMapEntry<K, V>>
-					)
+					))
 				} else {
 					@Suppress("UNCHECKED_CAST")
-					ImmutableHashMap(
+					(ImmutableHashMap(
 						items.copyOf(size) as Array<ImmutableMapEntry<K, V>>
-					)
+					))
 				}
 		}
 	}

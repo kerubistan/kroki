@@ -1,11 +1,9 @@
-package io.github.kerubistan.kroki.collections
-
-import io.github.kerubistan.kroki.delegates.weak
+package io.github.kerubistan.kroki.collections.list
 
 /**
  * Implementation of an immutable list, internally based on an array.
  */
-internal class ImmutableArrayList<T : Any>() : List<T> {
+internal class ImmutableArrayList<T : Any>() : AbstractImmutableList<T>() {
 
 	internal lateinit var items: Array<out T>
 
@@ -30,7 +28,7 @@ internal class ImmutableArrayList<T : Any>() : List<T> {
 
 	override fun isEmpty(): Boolean = size == 0
 
-	private class ImmutableArrayListIterator<out T : Any>(private val items: Array<T>) : ListIterator<T> {
+	internal class ImmutableArrayListIterator<out T : Any>(private val items: Array<T>) : ListIterator<T> {
 		private var index = 0
 
 		constructor(items: Array<T>, index: Int) : this(items) {
@@ -104,27 +102,9 @@ internal class ImmutableArrayList<T : Any>() : List<T> {
 		}
 	}
 
-	private val hashCode by lazy { listHashCode(this) }
-
-	override fun hashCode(): Int = hashCode
-
-	private val stringValue by weak {
-		buildString {
-			append('[')
-			this@ImmutableArrayList.items.forEachIndexed { index, it ->
-				if (index != 0) {
-					append(',')
-				}
-				append(it)
-			}
-			append(']')
-		}
-	}
-
-	override fun toString(): String = stringValue
-
 	internal fun sortedToImmutable(): List<T> =
 		ImmutableArrayList(
 			this.items.clone().apply { sort() }
 		)
 }
+

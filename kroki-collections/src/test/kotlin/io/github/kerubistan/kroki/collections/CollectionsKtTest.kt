@@ -1,10 +1,15 @@
 package io.github.kerubistan.kroki.collections
 
+import io.kotest.matchers.booleans.shouldBeTrue
 import io.kotest.matchers.collections.*
 import io.kotest.matchers.should
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import kotlin.reflect.full.isSubclassOf
+import kotlin.reflect.full.memberFunctions
+import kotlin.reflect.full.memberProperties
+import kotlin.reflect.javaType
 
 class CollectionsKtTest {
 
@@ -77,5 +82,25 @@ class CollectionsKtTest {
 			it shouldHaveSize (8 * 128)
 		}
 
+	}
+
+	enum class TestEnum {
+		VAL0,
+		VAL1,
+		VAL2
+
+	}
+
+	@Test
+	fun immutableSetOf() {
+
+		TestEnum::class.isSubclassOf(Enum::class).shouldBeTrue()
+		TestEnum::class.memberProperties.forEach { println("${it.name}") }
+		TestEnum::class.memberFunctions.forEach { println("fn: ${it.name}") }
+
+		immutableSetOf("A", "B", "C")
+		immutableSetOf("A", "B", "C")
+		immutableSetOf("A", "B", TestEnum.VAL0)
+		immutableSetOf(TestEnum.VAL0)
 	}
 }

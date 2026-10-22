@@ -1,6 +1,6 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.map
 
-class ImmutableSingletonMap<K, V>(private val key: K, private val value: V) : Map<K, V> {
+class ImmutableSingletonMap<K, V>(private val key: K, private val value: V) : AbstractImmutableMap<K, V>() {
 
 	internal data class Entry<K, V>(override val key: K, override val value: V) : Map.Entry<K, V>
 

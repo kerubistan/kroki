@@ -1,8 +1,8 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.list
 
 import java.util.function.Consumer
 
-internal class Iterator2<T>(val list: ImmutableList2<T>) : ListIterator<T> {
+internal class Iterator2<T>(val list: ImmutableTinyList<T>) : ListIterator<T> {
 	var idx: Byte = 0
 	override fun next(): T = when (idx++) {
 		0.toByte() -> list.first
@@ -25,7 +25,7 @@ internal class Iterator2<T>(val list: ImmutableList2<T>) : ListIterator<T> {
 
 }
 
-internal class ImmutableList2<T>(internal val first: T, internal val second: T) : List<T> {
+internal class ImmutableTinyList<T>(internal val first: T, internal val second: T) : AbstractImmutableList<T>() {
 
 	override val size: Int = 2
 
@@ -34,8 +34,6 @@ internal class ImmutableList2<T>(internal val first: T, internal val second: T) 
 	override fun contains(element: T) = first == element || second == element
 
 	override fun iterator(): Iterator<T> = Iterator2(this)
-
-	override fun containsAll(elements: Collection<T>): Boolean = elements.all { this.contains(it) }
 
 	override fun get(index: Int): T = when (index) {
 		0 -> first
@@ -92,7 +90,4 @@ internal class ImmutableList2<T>(internal val first: T, internal val second: T) 
 		return (other is List<*>) && this.first == other[0] && this.second == other[1]
 	}
 
-	private val hashCode by lazy { listHashCode(this) }
-
-	override fun hashCode(): Int = hashCode
 }

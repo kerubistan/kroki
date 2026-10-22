@@ -1,5 +1,6 @@
 package io.github.kerubistan.kroki.collections
 
+import io.github.kerubistan.kroki.collections.list.ArrayTransformIterator
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 

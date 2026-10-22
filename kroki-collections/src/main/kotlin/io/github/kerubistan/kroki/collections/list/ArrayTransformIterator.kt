@@ -1,4 +1,4 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.list
 
 internal class ArrayTransformIterator<FROM, TO>(private val items: Array<FROM>, private val transform: (FROM) -> TO) :
 	ListIterator<TO> {

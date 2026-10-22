@@ -1,4 +1,4 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.map
 
 class ImmutableMapEntry<K, V>(override val key: K, override val value: V) : Map.Entry<K, V> {
 
