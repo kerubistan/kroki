@@ -1,4 +1,4 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.set
 
 import org.junit.jupiter.api.Assertions.*
 import kotlin.test.Test

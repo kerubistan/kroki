@@ -1,7 +1,6 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.map
 
-import io.github.kerubistan.kroki.collections.map.ImmutableHashMap
-import io.github.kerubistan.kroki.collections.map.ImmutableMapEntry
+import io.github.kerubistan.kroki.collections.immutableMapOf
 import io.github.kerubistan.kroki.iteration.toList
 import io.kotest.assertions.withClue
 import io.kotest.matchers.equals.shouldBeEqual

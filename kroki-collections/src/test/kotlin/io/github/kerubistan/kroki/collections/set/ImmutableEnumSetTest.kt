@@ -1,6 +1,7 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.set
 
-import io.github.kerubistan.kroki.collections.set.ImmutableEnumSet
+import io.github.kerubistan.kroki.collections.immutableSetOf
+import io.github.kerubistan.kroki.collections.plus
 import io.github.kerubistan.kroki.collections.set.ImmutableEnumSet.Companion.getBit
 import io.github.kerubistan.kroki.collections.set.ImmutableEnumSet.Companion.setBit
 import org.junit.jupiter.api.Test

@@ -1,17 +1,14 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.list
 
-import io.github.kerubistan.kroki.collections.list.ImmutableArrayList
+import io.github.kerubistan.kroki.collections.immutableListOf
 import io.kotest.matchers.equals.shouldBeEqual
 import io.kotest.matchers.equals.shouldNotBeEqual
-import io.kotest.matchers.shouldBe
-import io.kotest.matchers.shouldNotBe
-import org.junit.jupiter.api.Assertions.assertNotEquals
+import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import java.util.ArrayList
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 class ImmutableArrayListTest {
@@ -20,10 +17,10 @@ class ImmutableArrayListTest {
 	fun equals() {
 		assertEquals(immutableListOf("A", "B", "C"), immutableListOf("A", "B", "C"))
 		assertEquals(immutableListOf("A", "B", "C"), listOf("A", "B", "C"))
-		assertNotEquals(immutableListOf("A", "B", "C"), listOf("A", "B", "C", "D"))
-		assertNotEquals(immutableListOf("A", "B", "C", "D"), listOf("A", "B", "C"))
-		assertNotEquals(immutableListOf("A", "B", "C"), listOf("A", "D", "C"))
-		assertNotEquals(immutableListOf("A", "B", "C"), setOf("A", "D", "C"))
+		Assertions.assertNotEquals(immutableListOf("A", "B", "C"), listOf("A", "B", "C", "D"))
+		Assertions.assertNotEquals(immutableListOf("A", "B", "C", "D"), listOf("A", "B", "C"))
+		Assertions.assertNotEquals(immutableListOf("A", "B", "C"), listOf("A", "D", "C"))
+		Assertions.assertNotEquals(immutableListOf("A", "B", "C"), setOf("A", "D", "C"))
 	}
 
 	@Test
@@ -79,7 +76,7 @@ class ImmutableArrayListTest {
 		assertEquals("C", iterator.next())
 		assertTrue(iterator.hasNext())
 		assertEquals("D", iterator.next())
-		assertFalse (iterator.hasNext())
+		assertFalse(iterator.hasNext())
 		assertThrows<IllegalArgumentException> { iterator.next() }
 	}
 
@@ -127,13 +124,13 @@ class ImmutableArrayListTest {
 
 	@Test
 	fun testEquals() {
-		assertEquals(immutableListOf(1,2,3), immutableListOf(1,2,3))
-		assertEquals(immutableListOf(1,2,3), listOf(1,2,3))
-		assertEquals(immutableListOf(1,2,3), arrayListOf(1,2,3))
+		assertEquals(immutableListOf(1, 2, 3), immutableListOf(1, 2, 3))
+		assertEquals(immutableListOf(1, 2, 3), listOf(1, 2, 3))
+		assertEquals(immutableListOf(1, 2, 3), arrayListOf(1, 2, 3))
 
-		assertNotEquals(immutableListOf(1,2,3), setOf(1,2,3))
-		assertNotEquals(immutableListOf(1,2,3), emptyList<Int>())
-		assertNotEquals(immutableListOf(1,2,3), "")
+		Assertions.assertNotEquals(immutableListOf(1, 2, 3), setOf(1, 2, 3))
+		Assertions.assertNotEquals(immutableListOf(1, 2, 3), emptyList<Int>())
+		Assertions.assertNotEquals(immutableListOf(1, 2, 3), "")
 	}
 
 	@Test

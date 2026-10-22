@@ -1,9 +1,8 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.map
 
+import io.github.kerubistan.kroki.collections.buildImmutableMap
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
-
-import org.junit.jupiter.api.Assertions.*
 
 class ImmutableHashMapBuilderTest {
 

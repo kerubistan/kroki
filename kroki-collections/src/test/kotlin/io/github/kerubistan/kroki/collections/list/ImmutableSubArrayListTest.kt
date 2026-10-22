@@ -1,14 +1,14 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.list
 
+import io.github.kerubistan.kroki.collections.immutableListOf
 import io.kotest.assertions.throwables.shouldThrowAny
 import io.kotest.assertions.withClue
 import io.kotest.matchers.equals.shouldBeEqual
-import io.kotest.matchers.equals.shouldNotBeEqual
 import io.kotest.matchers.shouldBe
-import io.kotest.matchers.shouldNotBe
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import kotlin.test.assertEquals
 
 class ImmutableSubArrayListTest {
 
@@ -34,8 +34,8 @@ class ImmutableSubArrayListTest {
 
 	@Test
 	fun get() {
-		kotlin.test.assertEquals(0, immutableListOf(0, 1, 2).subList(0, 1)[0])
-		kotlin.test.assertEquals(1, immutableListOf(0, 1, 2).subList(0, 2)[1])
+		assertEquals(0, immutableListOf(0, 1, 2).subList(0, 1)[0])
+		assertEquals(1, immutableListOf(0, 1, 2).subList(0, 2)[1])
 	}
 
 	@Test

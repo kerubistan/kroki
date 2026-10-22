@@ -1,5 +1,6 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.map
 
+import io.github.kerubistan.kroki.collections.immutableMapOf
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 
@@ -11,7 +12,7 @@ class ImmutableTinyMapTest {
 		map.size shouldBe 2
 		map.isEmpty() shouldBe false
 		map.keys shouldBe setOf(1, 2)
-		map.values shouldBe listOf("A", "B")
+		map.values shouldBe setOf("A", "B")
 		map[1] shouldBe "A"
 		map[2] shouldBe "B"
 		map.containsKey(1) shouldBe true

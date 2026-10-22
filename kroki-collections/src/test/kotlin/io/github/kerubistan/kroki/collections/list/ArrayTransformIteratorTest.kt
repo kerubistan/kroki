@@ -1,10 +1,9 @@
-package io.github.kerubistan.kroki.collections
+package io.github.kerubistan.kroki.collections.list
 
-import io.github.kerubistan.kroki.collections.list.ArrayTransformIterator
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 
-import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.assertThrows
 
 class ArrayTransformIteratorTest {
 
@@ -29,7 +28,7 @@ class ArrayTransformIteratorTest {
 			it.next() shouldBe "c"
 			it.hasNext() shouldBe false
 			it.hasPrevious() shouldBe true
-			org.junit.jupiter.api.assertThrows<IllegalStateException> {
+			assertThrows<IllegalStateException> {
 				it.next()
 			}
 		}
