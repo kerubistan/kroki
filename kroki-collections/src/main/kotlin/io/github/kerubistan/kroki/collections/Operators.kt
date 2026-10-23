@@ -1,8 +1,25 @@
 package io.github.kerubistan.kroki.collections
 
-operator fun <T> Set<T>.plus(other : Set<T>) : Set<T> = TODO()
+import io.github.kerubistan.kroki.collections.set.ImmutableTinySet
 
-operator fun <T> Set<T>.plus(other : T) : Set<T> = TODO()
+inline operator fun <reified T> Set<T>.plus(other : Set<T>) : Set<T> = when {
+	this.isEmpty() -> other
+	other.isEmpty() -> this
+	this.size == SINGLE && other.size == SINGLE -> ImmutableTinySet(this.first(), other.first())
+	else -> buildImmutableSet {
+		addAll(this@plus)
+		addAll(other)
+	}
+}
+
+operator fun <T> Set<T>.plus(other : T) : Set<T> = when {
+	this.isEmpty() -> setOf<T>(other)
+	this.size == SINGLE -> ImmutableTinySet<T>(this.first(), other)
+	else -> buildImmutableSet {
+		addAll(this@plus)
+		add(other)
+	}
+}
 
 operator fun <T> Set<T>.minus(other : Set<T>) : Set<T> = TODO()
 

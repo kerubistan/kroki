@@ -79,26 +79,7 @@ internal class ImmutableSubArrayList<T : Any>(
 		(offset until limit).first { this[it] == element }
 	}
 
-	override fun containsAll(elements: Collection<T>): Boolean = elements.isEmpty() || elements.all { it in this }
-
 	override fun contains(element: T): Boolean = (offset until limit).any { items[it] == element }
-
-	private val stringValue by weak {
-		buildString {
-			append('[')
-			this@ImmutableSubArrayList.forEachIndexed { index, item ->
-				if (index > 0) {
-					append(',')
-				}
-				append(item)
-			}
-			append(']')
-		}
-	}
-
-	override fun toString(): String {
-		return stringValue
-	}
 
 	override fun equals(other: Any?): Boolean {
 		return other != null

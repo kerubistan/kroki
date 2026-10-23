@@ -31,4 +31,9 @@ internal class ArrayTransformList<FROM, TO>(
 
 	override fun contains(element: TO): Boolean = items.any { transform(it) == element }
 
+	override fun equals(other: Any?): Boolean = when {
+		this === other -> true
+		other is List<*> -> other.size == size && (0..lastIndex).all { idx -> this[idx] == other[idx] }
+		else -> false
+	}
 }

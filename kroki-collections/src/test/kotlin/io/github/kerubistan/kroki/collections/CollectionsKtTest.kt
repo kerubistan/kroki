@@ -1,15 +1,20 @@
 package io.github.kerubistan.kroki.collections
 
 import io.kotest.matchers.booleans.shouldBeTrue
-import io.kotest.matchers.collections.*
-import io.kotest.matchers.should
+import io.kotest.matchers.collections.shouldBeEmpty
+import io.kotest.matchers.collections.shouldBeSingleton
+import io.kotest.matchers.collections.shouldContainAll
+import io.kotest.matchers.collections.shouldEndWith
+import io.kotest.matchers.collections.shouldHaveSize
+import io.kotest.matchers.collections.shouldNotBeEmpty
+import io.kotest.matchers.collections.shouldNotContainAll
+import io.kotest.matchers.collections.shouldStartWith
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import kotlin.reflect.full.isSubclassOf
 import kotlin.reflect.full.memberFunctions
 import kotlin.reflect.full.memberProperties
-import kotlin.reflect.javaType
 
 class CollectionsKtTest {
 
@@ -33,6 +38,10 @@ class CollectionsKtTest {
 	fun buildList() {
 		buildList<String> { } shouldBe emptyList()
 		buildList<String> { add("A") } shouldBe listOf("A")
+		buildList<String> {
+			add("A")
+			add("B")
+		} shouldBe listOf("A", "B")
 		buildList<String> {
 			add("A")
 			add("B")

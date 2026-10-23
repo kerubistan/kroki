@@ -1,5 +1,8 @@
 package io.github.kerubistan.kroki.collections.list
 
+import io.github.kerubistan.kroki.collections.EMPTY
+import io.github.kerubistan.kroki.collections.SINGLE
+
 class ImmutableListBuilder<T : Any>() {
 	private val increment: Int = 16
 	private var size: Int = 0
@@ -39,13 +42,12 @@ class ImmutableListBuilder<T : Any>() {
 
 	fun build(): List<T> =
 		when (size) {
-			0 -> emptyList()
-			items.size -> {
-				ImmutableArrayList(items as Array<T>)
-			}
-
-			else -> {
-				ImmutableSubArrayList(0, size, items as Array<T>)
-			}
+			EMPTY -> emptyList()
+			SINGLE -> listOf<T>(items.first() as T)
+			else ->
+				if (items.size == size)
+					ImmutableArrayList(items as Array<T>)
+				else
+					ImmutableSubArrayList(0, size, items as Array<T>)
 		}
 }

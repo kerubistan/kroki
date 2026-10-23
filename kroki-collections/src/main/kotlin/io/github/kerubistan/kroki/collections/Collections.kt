@@ -5,6 +5,7 @@ import io.github.kerubistan.kroki.collections.list.ImmutableListBuilder
 import io.github.kerubistan.kroki.collections.list.ImmutableTinyList
 import io.github.kerubistan.kroki.collections.map.ImmutableHashMapBuilder
 import io.github.kerubistan.kroki.collections.set.ImmutableEnumSet
+import io.github.kerubistan.kroki.collections.set.ImmutableHashOrderedSet
 import io.github.kerubistan.kroki.collections.set.ImmutableOrderedSet
 import io.github.kerubistan.kroki.collections.set.ImmutableSetBuilder
 import io.github.kerubistan.kroki.reflection.isComparable
@@ -41,8 +42,11 @@ fun <T : Comparable<T>> List<T>.immutableSorted(): List<T> =
 		else -> this.sorted()
 	}
 
-inline fun <reified T : Any> buildList(builder: ImmutableListBuilder<T>.() -> Unit) =
-	ImmutableListBuilder<T>().apply(builder).build()
+inline fun <reified T : Any> buildList(builder: ImmutableListBuilder<T>.() -> Unit) : List<T> {
+	val listBuilder = ImmutableListBuilder<T>()
+	listBuilder.apply(builder)
+	return listBuilder.build()
+}
 
 fun <K, V> immutableMapOf(): Map<K, V> = emptyMap()
 
@@ -67,10 +71,10 @@ fun <T> immutableSetOf(vararg items: T): Set<T> = when (items.size) {
 				(types.single().isComparable) -> {
 					ImmutableOrderedSet(*(items as Array<Comparable<Any>>)) as Set<T>
 				}
-				else ->  TODO()
+				else -> ImmutableHashOrderedSet(items) as Set<T>
 			}
 
-			else -> TODO()
+			else -> ImmutableHashOrderedSet(items) as Set<T>
 		}
 	}
 }
