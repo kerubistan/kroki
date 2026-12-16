@@ -47,13 +47,4 @@ class ImmutableEnumSet<T : Enum<*>>(vararg items: T) : AbstractImmutableSet<T>()
 
 	override fun iterator(): Iterator<T> = enumValues.iterator()
 
-
-	override fun equals(other: Any?): Boolean {
-		when {
-			other !is ImmutableEnumSet<*> -> {}
-			other is Set<*> -> TODO()
-			else -> false
-		}
-		TODO()
-	}
 }
